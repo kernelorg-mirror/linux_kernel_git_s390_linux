@@ -683,8 +683,6 @@ void __init vmem_map_init(void)
 	 */
 	if (!cpu_has_bear())
 		rc |= set_memory_x(0, 1);
-	if (debug_pagealloc_enabled())
-		rc |= __set_memory_4k(__va(0), absolute_pointer(__va(0)) + ident_map_size);
 	if (rc)
 		panic("Failed to set kernel mapping permissions");
 	pr_info("Write protected kernel read-only data: %luk\n",
